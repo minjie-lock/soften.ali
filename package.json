@@ -1,0 +1,96 @@
+{
+  "name": "@soften/ali",
+  "version": "0.1.0",
+  "description": "支付宝 SDK 全覆盖",
+  "main": "./dist/index.js",
+  "types": "./dist/src/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist",
+    "android",
+    "ios"
+  ],
+  "scripts": {
+    "build": "rslib build"
+  },
+  "keywords": [
+    "react-native",
+    "ios",
+    "android"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/minjie-lock/soften-ali.git"
+  },
+  "author": "Lock <minjie.lock@gmail.com> (https://github.com/minjie-lock)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/minjie-lock/soften-ali/issues"
+  },
+  "homepage": "https://github.com/minjie-lock/soften-ali#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@rslib/core": "^0.13.2",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "release-it": {
+    "git": {
+      "commitMessage": "chore: release ${version}",
+      "tagName": "v${version}"
+    },
+    "npm": {
+      "publish": true
+    },
+    "github": {
+      "release": true
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false
+  },
+  "codegenConfig": {
+    "name": "AliSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.soften.ali"
+    }
+  },
+  "create-react-native-library": {
+    "languages": "kotlin-objc",
+    "type": "turbo-module",
+    "version": "0.54.3"
+  },
+  "react-native": {
+    "android": {
+      "packageInstance": "new AliPackage()"
+    }
+  }
+}
